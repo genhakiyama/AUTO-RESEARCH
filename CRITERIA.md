@@ -1,11 +1,13 @@
-# TIÊU CHÍ CHẤM ĐIỂM BÁO CÁO NGHIÊN CỨU
+# TIÊU CHÍ CHẤM ĐIỂM BÁO CÁO CỔ PHIẾU VINFAST (VFS)
 
 Một bản nháp chỉ được đánh giá là **PASSED (true)** khi đáp ứng ĐỒNG THỜI tất cả các yêu cầu sau:
-1. **Độ đầy đủ:** Trả lời được ít nhất 3 khía cạnh chính của câu hỏi gốc, có cấu trúc rõ ràng (gạch đầu dòng hoặc bảng).
-2. **Độ tin cậy & Trích dẫn:** Mọi số liệu, sự kiện hoặc nhận định quan trọng BẮT BUỘC phải có đường link (URL) nguồn gốc đi kèm.
-3. **Độ mới:** Ưu tiên dữ liệu mới nhất (trong vòng 6–12 tháng gần đây).
+1. **Độ mới (Bắt buộc):** Có dữ liệu giá cổ phiếu VFS (giá đóng cửa hoặc giá giao dịch gần nhất, biên độ tăng/giảm %) trong vòng 24–72 giờ gần nhất.
+2. **Độ đầy đủ:** Bao gồm ít nhất 3 mục rõ ràng (dạng gạch đầu dòng hoặc bảng):
+   - Diễn biến giá & thanh khoản gần nhất trên sàn Nasdaq.
+   - Tin tức/sự kiện chính tác động đến giá (doanh số giao xe, báo cáo tài chính, mở rộng thị trường, chính sách xe điện).
+   - Nhận định hoặc xu hướng ngắn hạn từ các nguồn tài chính.
+3. **Độ tin cậy & Trích dẫn:** Mọi con số về giá, % biến động và sự kiện BẮT BUỘC có URL nguồn gốc đi kèm (ưu tiên Reuters, Bloomberg, Yahoo Finance, CNBC, MarketWatch, CafeF, VnExpress).
 
 Đánh giá **FAILED (false)** nếu:
-- Nội dung chung chung, không có số liệu hoặc dẫn chứng cụ thể.
-- Thiếu link trích dẫn hoặc tự bịa link.
-- Các nguồn thông tin mâu thuẫn nhau nhưng chưa được phân tích làm rõ.
+- Chỉ có tin cũ (trên 1 tuần) mà không có mức giá giao dịch gần nhất.
+- Thiếu số liệu giá cụ thể hoặc thiếu link trích dẫn nguồn.
