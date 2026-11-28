@@ -1,0 +1,45 @@
+name: Autonomous Daily Research
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Chủ đề cần nghiên cứu'
+        required: true
+        default: 'Xu hướng công nghệ AI Agent mới nhất'
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cài đặt thư viện
+        run: pip install -r requirements.txt
+
+      - name: Chạy vòng lặp AI Research
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          TOPIC="${{ github.event.inputs.topic || 'Xu hướng công nghệ AI Agent mới nhất' }}"
+          python research_loop.py "$TOPIC"
+
+      - name: Lưu báo cáo vào repository
+        run: |
+          git config user.name "research-agent-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports/
+          git diff --staged --quiet || (git commit -m "docs: add daily research report" && git push)
