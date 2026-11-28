@@ -1,26 +1,26 @@
 # Auto-loop
 
-An autonomous AI research loop that searches the web, synthesizes cited reports in Vietnamese, and iteratively evaluates them against quality criteria before saving the final output.
+Hệ thống nghiên cứu tự động bằng AI: tìm kiếm thông tin trên web, tổng hợp báo cáo có trích dẫn bằng tiếng Việt, và tự đánh giá lặp lại theo bộ tiêu chí chất lượng trước khi lưu kết quả cuối cùng.
 
-## How It Works
+## Cách hoạt động
 
-1. **Search (`web_search`)**: Queries the web using the Tavily API (`search_depth="advanced"`, up to 5 results per query).
-2. **Synthesize (`synthesize_report`)**: Uses Gemini (`gemini-4-hydrogen`) to draft a concise Vietnamese report with inline source URLs based only on the collected search results.
-3. **Evaluate (`evaluate_report`)**: Uses Gemini in JSON mode to grade the draft against `CRITERIA.md`.
-   - If `passed` is `true`, the report is saved to `reports/report_YYYY-MM-DD_HH-MM.md`.
-   - If `passed` is `false`, the loop waits 15 seconds and runs another search using `next_query` (up to `MAX_RETRIES = 3` attempts).
+1. **Tìm kiếm (`web_search`)**: Truy vấn web qua Tavily API (`search_depth="advanced"`, tối đa 5 kết quả mỗi lượt).
+2. **Tổng hợp (`synthesize_report`)**: Sử dụng Gemini (`gemini-4-hydrogen`) để viết bản nháp báo cáo súc tích bằng tiếng Việt, gắn kèm URL nguồn gốc dựa trên dữ liệu thu thập được.
+3. **Kiểm định (`evaluate_report`)**: Sử dụng Gemini ở chế độ JSON để chấm điểm bản nháp dựa trên `CRITERIA.md`.
+   - Nếu `passed` là `true`, báo cáo được lưu vào `reports/report_YYYY-MM-DD_HH-MM.md`.
+   - Nếu `passed` là `false`, hệ thống đợi 15 giây rồi tìm kiếm bổ sung bằng `next_query` (tối đa `MAX_RETRIES = 3` vòng).
 
-## Project Structure
+## Cấu trúc dự án
 
-- `research_loop.py` — Main research, synthesis, evaluation, and reporting loop.
-- `CRITERIA.md` — Evaluation rubric used by the judge step.
-- `requirements.txt` — Python dependencies.
-- `reports/` — Generated Markdown reports.
-- `.github/workflows/daily-research.yml` — GitHub Actions workflow for scheduled daily runs and manual `workflow_dispatch` triggers.
+- `research_loop.py` — Script chính điều phối vòng lặp tìm kiếm, tổng hợp, chấm điểm và lưu báo cáo.
+- `CRITERIA.md` — Bộ tiêu chí chấm điểm dùng cho bước kiểm định.
+- `requirements.txt` — Danh sách thư viện Python cần thiết.
+- `reports/` — Thư mục chứa các file báo cáo Markdown được tạo ra.
+- `.github/workflows/daily-research.yml` — Workflow GitHub Actions để chạy tự động hằng ngày hoặc kích hoạt thủ công qua `workflow_dispatch`.
 
-## Setup
+## Cài đặt
 
-### 1. Install dependencies
+### 1. Cài đặt thư viện
 
 ```bash
 python -m venv venv
@@ -28,33 +28,33 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Configure environment variables
+### 2. Cấu hình biến môi trường
 
-Create a `.env` file in the project root with your API keys:
+Tạo file `.env` ở thư mục gốc dự án với các API key của bạn:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 TAVILY_API_KEY=your_tavily_api_key
 ```
 
-## Usage
+## Cách sử dụng
 
-Run with the default topic (`"Xu hướng công nghệ AI Agent mới nhất"`):
+Chạy với chủ đề mặc định (`"Xu hướng công nghệ AI Agent mới nhất"`):
 
 ```bash
 python research_loop.py
 ```
 
-Or pass a custom topic as arguments:
+Hoặc truyền chủ đề tùy chỉnh qua tham số dòng lệnh:
 
 ```bash
-python research_loop.py "Your research topic here"
+python research_loop.py "Chủ đề nghiên cứu của bạn"
 ```
 
-## GitHub Actions Automation
+## Tự động hóa với GitHub Actions
 
-The workflow in `.github/workflows/daily-research.yml` runs:
-- **Daily** at `00:00 UTC` (`cron: '0 0 * * *'`)
-- **Manually** via `workflow_dispatch` with an optional `topic` input
+Workflow trong `.github/workflows/daily-research.yml` hỗ trợ:
+- **Chạy hằng ngày** lúc `00:00 UTC` (`cron: '0 0 * * *'`)
+- **Chạy thủ công** qua `workflow_dispatch` với tùy chọn nhập `topic`
 
-To enable it, add `GEMINI_API_KEY` and `TAVILY_API_KEY` to your repository's **Settings > Secrets and variables > Actions**. Generated reports are automatically committed and pushed to `reports/`.
+Để sử dụng, hãy thêm `GEMINI_API_KEY` và `TAVILY_API_KEY` vào **Settings > Secrets and variables > Actions** của repository. Báo cáo sau khi tạo sẽ được tự động commit và push vào thư mục `reports/`.
