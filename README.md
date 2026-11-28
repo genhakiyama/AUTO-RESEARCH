@@ -54,7 +54,7 @@ python research_loop.py "Chủ đề nghiên cứu của bạn"
 ## Tự động hóa với GitHub Actions
 
 Workflow trong `.github/workflows/daily-research.yml` hỗ trợ:
-- **Chạy hằng ngày** lúc `00:00 UTC` (`cron: '0 0 * * *'`)
-- **Chạy thủ công** qua `workflow_dispatch` với tùy chọn nhập `topic`
+- **Chạy định kỳ mỗi 3 giờ** (`cron: '0 */3 * * *'`)
+- **Chạy thủ công** qua `workflow_dispatch` với tùy chọn nhập `topic` (mặc định: `"Biến động giá cổ phiếu VinFast (VFS) trên sàn Nasdaq và tin tức mới nhất"`)
 
 Để sử dụng, hãy thêm `GEMINI_API_KEY` và `TAVILY_API_KEY` vào **Settings > Secrets and variables > Actions** của repository. Báo cáo sau khi tạo sẽ được tự động commit và push vào thư mục `reports/`.
