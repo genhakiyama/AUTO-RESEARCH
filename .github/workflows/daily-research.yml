@@ -31,9 +31,10 @@ jobs:
 
       - name: Chạy vòng lặp AI Research
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          rm -f reports/*.md
           TOPIC="${{ github.event.inputs.topic || 'Biến động giá cổ phiếu VinFast (VFS) trên sàn Nasdaq và tin tức mới nhất' }}"
           python research_loop.py "$TOPIC"
 
